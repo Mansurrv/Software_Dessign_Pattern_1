@@ -15,15 +15,15 @@ public class Laptop {
 // the next lines form 15 to 27 are Constructors code. The constructor os private, so i cannot create a Laptop with new Laptop(...)
 // Instead i must use the Builder
 
-    private Laptop(Brand brand, Model model, String processor, int ram, int storage, String GPU, double screenSize, double price) {
-        this.brand = brand;
-        this.model = model;
-        this.processor = processor;
-        this.ram = ram;
-        this.storage = storage;
-        this.GPU = GPU;
-        this.screenSize = screenSize;
-        this.price = price;
+    private Laptop(Builder builder) {
+        this.brand = builder.brand;
+        this.model = builder.model;
+        this.processor = builder.processor;
+        this.ram = builder.ram;
+        this.storage = builder.storage;
+        this.GPU = builder.GPU;
+        this.screenSize = builder.screenSize;
+        this.price = builder.price;
     }
 
 // the builder is anested static class inside Laptop
@@ -78,7 +78,7 @@ public class Laptop {
         }
 
         public Laptop build() {
-            return new Laptop(brand, model, processor, ram, storage, GPU, screenSize, price);
+            return new Laptop(this)
         }
     }
 
