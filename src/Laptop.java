@@ -5,12 +5,12 @@ public class Laptop {
     private final Brand brand; //field
     private final Model model; //field
 
-    private final String processor; //field
-    private final int ram; //field
-    private final int storage; //field
-    private final String GPU; //field
-    private final double screenSize; //field
-    private final double price; //field
+    private String processor; //field
+    private int ram; //field
+    private int storage; //field
+    private String GPU; //field
+    private double screenSize; //field
+    private double price; //field
 
 // the next lines form 15 to 27 are Constructors code. The constructor os private, so i cannot create a Laptop with new Laptop(...)
 // Instead i must use the Builder
@@ -33,8 +33,8 @@ public class Laptop {
     // Returns this (the builder itself) -> so i can chain methods
 
     public static class Builder {
-        private Brand brand;
-        private Model model;
+        private final Brand brand;
+        private final Model model;
         private String processor;
         private int ram;
         private int storage;
